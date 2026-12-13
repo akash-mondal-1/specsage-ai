@@ -34,7 +34,7 @@ class OllamaClient:
     async def get_status(self) -> OllamaStatus:
         """Probe local Ollama service and return installed models."""
         try:
-            async with httpx.AsyncClient(timeout=2.5) as client:
+            async with httpx.AsyncClient(timeout=1.0) as client:
                 resp = await client.get(f"{self.base_url}/api/tags")
                 resp.raise_for_status()
                 data = resp.json()

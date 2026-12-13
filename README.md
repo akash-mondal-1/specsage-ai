@@ -201,6 +201,16 @@ streamlit run frontend/app.py --server.address 127.0.0.1 --server.port 8501
 
 Open `http://127.0.0.1:8501` in your browser.
 
+### 3. Safe Public Cloud Demo (Streamlit Community Cloud)
+
+For safe hosted previews without exposing host machine hardware or running arbitrary commands, SpecSage AI includes a standalone entrypoint at [streamlit_app.py](streamlit_app.py) backed by `CloudDemoClient` (`frontend/cloud_demo_client.py`):
+
+- **Repository:** `akash-mondal-1/specsage-ai`
+- **Branch:** `main`
+- **Main file path:** `streamlit_app.py`
+
+In this cloud entrypoint, telemetry is strictly locked to the clearly badged `[SIMULATED DEMO DATA]` Linux laptop profile and uses the deterministic fallback planner—never inspecting the visitor's physical laptop or the hosting container. Local `frontend/app.py` + `backend/main.py` keep Demo Mode **off** by default.
+
 ---
 
 ## API Documentation

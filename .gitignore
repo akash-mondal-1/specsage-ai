@@ -47,3 +47,6 @@ htmlcov/
 *.log
 logs/
 tmp/
+
+# Local screenshot and video evidence (kept locally to avoid bloating Git)
+submission/evidence/

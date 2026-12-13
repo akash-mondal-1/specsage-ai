@@ -6,7 +6,8 @@ secondaryBackgroundColor="#111827"
 textColor="#E5E7EB"
 font="sans serif"
 
+[client]
+showSidebarNavigation=false
+
 [server]
 headless=true
-address="127.0.0.1"
-port=8501

@@ -82,7 +82,7 @@ class DeterministicPlanner:
         # Follow-up resolution using previous conversation topic
         if not selected_tools and session.last_topic:
             follow_up_cues = re.compile(
-                r"\b(it|that|them|those|available|occupied|free|slots?|upgrade|faster|driver|model|confirm|more)\b",
+                r"\b(it|that|this|them|those|available|occupied|free|slots?|upgrade|faster|driver|model|confirm|more|evidence|sources?|proof)\b",
                 re.I,
             )
             if follow_up_cues.search(message):

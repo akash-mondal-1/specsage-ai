@@ -11,7 +11,7 @@ def inject_styles() -> None:
         """
         <style>
         .block-container {
-            padding-top: 1.5rem;
+            padding-top: 3.25rem;
             padding-bottom: 2.5rem;
             max-width: 1240px;
         }

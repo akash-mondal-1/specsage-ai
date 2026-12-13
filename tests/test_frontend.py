@@ -108,3 +108,26 @@ def test_streamlit_all_pages_render_without_exceptions(monkeypatch):
     ram_btn.click().run()
     assert not at.exception
     assert any("16.0 GiB" in m.value for m in at.markdown)
+
+
+def test_cloud_demo_entrypoint_renders_and_answers():
+    cloud_app = Path(__file__).resolve().parent.parent / "streamlit_app.py"
+    at = AppTest.from_file(str(cloud_app), default_timeout=10)
+    at.run()
+    assert not at.exception
+
+    for page_name in [
+        "Dashboard",
+        "AI Assistant",
+        "System Inspector",
+        "Security & Privacy",
+        "About",
+    ]:
+        at.sidebar.radio[0].set_value(page_name).run()
+        assert not at.exception, f"Cloud demo exception on {page_name}: {at.exception}"
+
+    at.sidebar.radio[0].set_value("AI Assistant").run()
+    ram_btn = next(b for b in at.button if "How much RAM" in b.label)
+    ram_btn.click().run()
+    assert not at.exception
+    assert any("16.0 GiB" in m.value for m in at.markdown)
